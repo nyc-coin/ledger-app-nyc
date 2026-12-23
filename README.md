@@ -1,86 +1,76 @@
-# ledger-app-nyc
-Newyorkcoin wallet application for Ledger Nano S and Nano X
+![NewYorkCoin Ledger App](assets/newyorkcoin-desktop-wallet-download-app-banner.png)
+
+# NewYorkCoin Ledger App: Hardware Wallet Support for NYC
+
+Install notes, supported devices and safety checks for the official NewYorkCoin (NYC) Ledger app. The downloads below are the companion NewYorkCoin desktop app.
+
+<p align="center"><a href="https://github.com/nyc-coin/newyorkcoin-wallet/blob/HEAD/LICENSE"><img src="assets/badge-license.svg" alt="License"></a> <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest"><img src="assets/badge-release.svg" alt="Release"></a></p>
+
+## Downloads - v2.1.2
+
+<p align="center"><a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-win-setup.exe"><img src="assets/download-windows.svg" alt="Download Windows"></a> <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-macos.dmg"><img src="assets/download-macos.svg" alt="Download macOS"></a> <a href="https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-linux.zip"><img src="assets/download-linux.svg" alt="Download Linux"></a></p>
+
+| Platform | Requirements | File |
+| --- | --- | --- |
+| <img src="assets/platform-windows.svg" alt="platform Windows"> | Windows 10 (1909) or later, 64-bit | [`NewYorkCoin-core-wallet-v2.1.2-win-setup.exe`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-win-setup.exe) |
+| <img src="assets/platform-macos.svg" alt="platform macOS"> | macOS 12 or later | [`NewYorkCoin-core-wallet-v2.1.2-macos.dmg`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-macos.dmg) |
+| <img src="assets/platform-linux.svg" alt="platform Linux"> | x64, Ubuntu 20.04 or later, or equivalent | [`NewYorkCoin-core-wallet-v2.1.2-linux.zip`](https://github.com/nyc-coin/newyorkcoin-wallet/releases/latest/download/NewYorkCoin-core-wallet-v2.1.2-linux.zip) |
 
 
-This follows the beta specification at https://ledgerhq.github.io/btchip-doc/bitcoin-technical-beta.html - with the regular set of APDUs for standard wallet operations enabled.
+## What this repository does
 
-To compile and load it on a device, have a look here: https://ledger.readthedocs.io/en/latest/userspace/getting_started.html
+This repository is the official Ledger hardware wallet app resource for NewYorkCoin (NYC). It covers the app that runs on a Ledger device, together with install notes, the supported device list and the safety checks for storing NYC keys on a hardware wallet.
 
-Can be tested quickly tested with the Python API at https://github.com/LedgerHQ/btchip-python and Electrum (force noPin = True in getClient in plugins/ledger/ledger.py)
+Hardware wallets keep the private keys inside the device and sign transactions only after you confirm them on the device screen. That makes the device a good fit for long-term NYC storage: the keys never sit in a file on a connected computer. The NewYorkCoin Ledger app brings the NewYorkCoin chain parameters to that flow, including the legacy `R` address prefix, the bech32 `nyc` prefix and the `newyorkcoin:` payment URI scheme used by the desktop wallet.
 
-## Usage
+The companion NewYorkCoin Core Wallet, the desktop full-node wallet for Windows, macOS and Linux, handles balances, sync and ordinary sends. Pairing the hardware wallet with that client gives a setup where the desktop screen prepares the transaction and the device screen approves it.
 
-Include the necessary headers (copied from the js/ directory) in your web page
+## Who uses it
 
-```html
-<head>
-  <script src="thirdparty/q.js"></script>
-  <script src="thirdparty/async.min.js"></script>
-  <script src="thirdparty/u2f-api.js"></script>
-  <script src="dist/ledger-btc.js"></script>
-</head>
-```
+Long-term holders use the Ledger app to keep NYC keys offline on a device they control. They check the receive address on the device screen before sharing it, confirm the amount and fee on the device before approving a send, and keep the recovery phrase on paper in a safe place.
 
-Create a communication object
+Readers who are new to NewYorkCoin start with the desktop wallet and the safety guides, then move to hardware storage once the amount justifies it. The wallet guides cover setup, backups and sending from the desktop wallet. The safety guides cover verification, offline storage and the requests to refuse. This repository focuses on the device side of that setup.
 
-```javascript
-var dongle = new LedgerBtc(20);
-```
+## Setup
 
-For each UTXO included in your transaction, create a transaction object from the raw serialized version of the transaction used in this UTXO
+1. Read this repository's install notes and the supported device list for the app.
+2. Set up the Ledger device with its recovery phrase written on paper and kept offline. The phrase is shown once during device setup; write it by hand and never type it into a website, a chat or a form.
+3. Install the NewYorkCoin app on the device from your Ledger software and open it.
+4. Download the companion NewYorkCoin Core Wallet for your computer from the release page of the main repository and verify its SHA-256 value.
+5. Let the wallet sync, connect the device, and confirm the first receiving address on the device screen before you share it.
+6. Send a small test amount first, confirm it on chain, and only then move larger balances.
 
-```javascript
-var tx1 = dongle.splitTransaction("01000000014ea60aeac5252c14291d428915bd7ccd1bfc4af009f4d4dc57ae597ed0420b71010000008a47304402201f36a12c240dbf9e566bc04321050b1984cd6eaf6caee8f02bb0bfec08e3354b022012ee2aeadcbbfd1e92959f57c15c1c6debb757b798451b104665aa3010569b49014104090b15bde569386734abf2a2b99f9ca6a50656627e77de663ca7325702769986cf26cc9dd7fdea0af432c8e2becc867c932e1b9dd742f2a108997c2252e2bdebffffffff0281b72e00000000001976a91472a5d75c8d2d0565b656a5232703b167d50d5a2b88aca0860100000000001976a9144533f5fb9b4817f713c48f0bfe96b9f50c476c9b88ac00000000");
+For the desktop side, follow the guide to <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-wallet-setup.md">set up the NewYorkCoin core wallet</a> and the guide to <a href="https://github.com/nyc-coin/newyorkcoin-safety-guide/blob/HEAD/newyorkcoin-wallet-safe.md">NewYorkCoin wallet security checks</a>. Verify the desktop download with the <a href="https://github.com/nyc-coin/newyorkcoin-safety-guide/blob/HEAD/newyorkcoin-verify-download.md">SHA-256 verification guide</a> before you connect any device.
 
-var tx2 = dongle.splitTransaction("...")
-```
+## Safety checks for hardware storage
 
-To sign a transaction involving standard (P2PKH) inputs, call createPaymentTransactionNew_async with the folowing parameters
+- Write the device recovery phrase on paper yourself, keep it offline in a safe place, and never enter it on a website, in a chat or in a form.
+- Check the receiving address on the device screen, character by character, before you share it. Legacy NewYorkCoin addresses start with `R`.
+- Check the amount and the fee on the device screen before you approve a transaction.
+- Keep the device firmware and the NewYorkCoin app up to date through your Ledger software.
+- Treat a message that offers to "fix" or "recover" a hardware wallet as a scam. No project member will ask for your recovery phrase or device PIN.
+- Use the companion wallet from the official release page only, and keep its `wallet.dat` backup as described in the guide to <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-wallet-backup-location.md">find and copy your wallet backup</a>.
 
- - `inputs` is an array of [ transaction, output_index, optional redeem script, optional sequence ] where
-   - transaction is the previously computed transaction object for this UTXO
-   - output_index is the output in the transaction used as input for this UTXO (counting from 0)
-   - redeem script is the optional redeem script to use when consuming a Segregated Witness input
-   - sequence is the sequence number to use for this input (when using RBF), or non present
- - `associatedKeysets` is an array of BIP 32 paths pointing to the path to the private key used for each UTXO
- - `changePath` is an optional BIP 32 path pointing to the path to the public key used to compute the change address
- - `outputScript` is the hexadecimal serialized outputs of the transaction to sign
- - `lockTime` is the optional lockTime of the transaction to sign, or default (0)
- - `sigHashType` is the hash type of the transaction to sign, or default (all)
+## What the setup does not change
 
-This method returns the signed transaction ready to be broadcast
+The NewYorkCoin chain rules stay the same whatever wallet signs the transaction. Blocks arrive about every 30 seconds under scrypt proof of work with Kimoto Gravity Well retargeting, and transactions use the `newyorkcoin:` payment URI. The guide to <a href="https://github.com/nyc-coin/newyorkcoin-wallet-guide/blob/HEAD/newyorkcoin-confirmation-time.md">NewYorkCoin confirmation time</a> explains confirmations and delays, and the guide to <a href="https://github.com/nyc-coin/newyorkcoin-safety-guide/blob/HEAD/newyorkcoin-fee.md">NewYorkCoin fees</a> explains the fee field.
 
-```javascript
-dongle.createPaymentTransactionNew_async(
-   [ [tx, 1] ],
-   ["0'/0/0"],
-   undefined,
-   "01905f0100000000001976a91472a5d75c8d2d0565b656a5232703b167d50d5a2b88ac").then(
-     function(result) { console.log(result);}).fail(
-     function(error) { console.log(error); });
-);
-```
+Merged mining and node operation belong to the companion software: the node tools `nycd` and `nyc-cli` expose the `getauxblock` RPC for AuxPoW with chain ID 1985. The <a href="https://github.com/nyc-coin/newyorkcoin-mining-guide/blob/HEAD/newyorkcoin-mining-guide.md">NewYorkCoin mining guide</a> covers that side.
 
-To obtain the signature of multisignature (P2SH) inputs, call signP2SHTransaction_async with the folowing parameters
+## Questions about hardware storage
 
- - `inputs` is an array of [ transaction, output_index, redeem script, optional sequence ] where
-   - transaction is the previously computed transaction object for this UTXO
-   - output_index is the output in the transaction used as input for this UTXO (counting from 0)
-   - redeem script is the mandatory redeem script associated to the current P2SH input
-   - sequence is the sequence number to use for this input (when using RBF), or non present
- - `associatedKeysets` is an array of BIP 32 paths pointing to the path to the private key used for each UTXO
- - `outputScript` is the hexadecimal serialized outputs of the transaction to sign
- - `lockTime` is the optional lockTime of the transaction to sign, or default (0)
- - `sigHashType` is the hash type of the transaction to sign, or default (all)
+### Does a hardware wallet change the NewYorkCoin address format?
 
-This method returns the signed transaction ready to be broadcast
+No. NewYorkCoin legacy addresses start with `R`, and the device shows the same address that the desktop wallet displays. Taproot-era bech32 addresses use the `nyc` prefix on the same chain.
 
-```javascript
-dongle.signP2SHTransaction_async(
-   [ [tx, 1, "52210289b4a3ad52a919abd2bdd6920d8a6879b1e788c38aa76f0440a6f32a9f1996d02103a3393b1439d1693b063482c04bd40142db97bdf139eedd1b51ffb7070a37eac321030b9a409a1e476b0d5d17b804fcdb81cf30f9b99c6f3ae1178206e08bc500639853ae"] ],
-   ["0'/0/0"],
-   "01905f0100000000001976a91472a5d75c8d2d0565b656a5232703b167d50d5a2b88ac").then(
-     function(result) { console.log(result);}).fail(
-     function(error) { console.log(error); });
-);
-```
+### What happens if I lose the Ledger device?
+
+The recovery phrase you wrote on paper restores the keys on a replacement device that supports the NewYorkCoin app. Without the phrase or the device, the keys stay inside the lost device and no one can recover the coins for you. Keep the paper phrase offline in a safe place, and never type it into a website, a chat or a form.
+
+### Can I see my balance without the device?
+
+A public NewYorkCoin block explorer shows the balance of any address you paste, including an address from a hardware wallet. That view is read-only: spending the coins still needs the device and your approval.
+
+## Documentation and license
+
+The main repository `newyorkcoin-wallet` holds the NewYorkCoin Core Wallet source code, the release files and the SHA-256 checksums, and the code is published under the MIT License. The wallet guide hub covers setup, sync, backups, restore and sending; the safety guide hub covers verification, official sources and storage risks; and the mining guide hub covers mining, pools and full-node operation.
